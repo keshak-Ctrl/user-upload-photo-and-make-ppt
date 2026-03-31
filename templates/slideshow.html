@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Live Slideshow</title>
+    <script>
+        let index = 0;
+
+        function showSlides() {
+            let slides = document.getElementsByClassName("slide");
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+
+            index++;
+            if (index > slides.length) { index = 1 }
+
+            slides[index - 1].style.display = "block";
+
+            setTimeout(showSlides, 3000);
+        }
+
+        window.onload = showSlides;
+    </script>
+</head>
+<body style="margin:0; background:black;">
+    {% for img in images %}
+        <img class="slide" src="{{ url_for('static', filename='uploads/' + img) }}"
+             style="width:100%; display:none;">
+    {% endfor %}
+</body>
+</html>
